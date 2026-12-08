@@ -15,7 +15,7 @@ export const DEFAULT_FEE_CONFIG = {
   offsite_ads_rate: 15,
   paypal_fee_percent: 3.49,
   paypal_fee_fixed: 0.49,
-  square_fee_percent: 2.9,
+  square_fee_percent: 3.3,
   square_fee_fixed: 0.30,
   venmo_business_fee_percent: 1.9,
   venmo_business_fee_fixed: 0.10,
@@ -113,7 +113,7 @@ export function calculateProfit(input, feeConfig = DEFAULT_FEE_CONFIG) {
       (config.paypal_fee_fixed || 0.49);
   } else if (payment_method === "square") {
     processing_fee = 
-      (payment_base * (config.square_fee_percent || 2.9)) / 100 + 
+      (payment_base * (config.square_fee_percent || 3.3)) / 100 + 
       (config.square_fee_fixed || 0.30);
   } else if (payment_method === "venmo_business") {
     processing_fee = 

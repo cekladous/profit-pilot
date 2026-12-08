@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { entities } from '@/lib/entities';
 import { useAuth } from '@/lib/AuthContext';
 import { formatCurrency } from '@/lib/profitCalculator';
-import { startOfMonth } from 'date-fns';
+import { startOfMonth, format } from 'date-fns';
 
 export default function Dashboard() {
   const { shop } = useAuth();
@@ -34,7 +34,7 @@ export default function Dashboard() {
     queryFn: () => entities.ReconciliationLink.filter({ shop_id: shop.id }),
   });
 
-  const monthStart = startOfMonth(new Date()).toISOString().split('T')[0];
+  const monthStart = format(startOfMonth(new Date()), 'yyyy-MM-dd');
 
   const stats = useMemo(() => {
     const monthOrders = orders.filter((o) => o.sale_date >= monthStart);
@@ -42,15 +42,16 @@ export default function Dashboard() {
     const revenue = monthOrders.reduce((s, o) => s + (parseFloat(o.net_payout) || 0), 0);
     const spend = monthExpenses.reduce((s, e) => s + (parseFloat(e.amount) || 0), 0);
     const pendingQuotes = quotes.filter((q) => q.status === 'Draft' || q.status === 'Sent').length;
-    const unmatched = receipts.length - links.length;
-    return { revenue, spend, profit: revenue - spend, pendingQuotes, unmatched: Math.max(0, unmatched) };
+    const linkedIds = new Set(links.map((l) => l.payment_receipt_id));
+    const unmatched = receipts.filter((r) => !linkedIds.has(r.id)).length;
+    return { revenue, spend, profit: revenue - spend, pendingQuotes, unmatched };
   }, [orders, expenses, quotes, receipts, links, monthStart]);
 
   return (
     <div>
       <h1 className="font-display text-3xl mb-6" style={{ color: '#2B2420' }}>Dashboard</h1>
 
-      <div className="grid grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         <Card label="Revenue this month" value={formatCurrency(stats.revenue)} />
         <Card label="Expenses this month" value={formatCurrency(stats.spend)} />
         <Card label="Net profit" value={formatCurrency(stats.profit)} highlight={stats.profit >= 0} />

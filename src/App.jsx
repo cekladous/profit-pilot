@@ -9,6 +9,9 @@ import Quotes from '@/pages/Quotes';
 import Orders from '@/pages/Orders';
 import Products from '@/pages/Products';
 import Inventory from '@/pages/Inventory';
+import Machines from '@/pages/Machines';
+import Materials from '@/pages/Materials';
+import Jobs from '@/pages/Jobs';
 import Expenses from '@/pages/Expenses';
 import Reconciliation from '@/pages/Reconciliation';
 import Settings from '@/pages/Settings';
@@ -37,6 +40,9 @@ export default function App() {
         <Route path="/orders" element={<Orders />} />
         <Route path="/products" element={<Products />} />
         <Route path="/inventory" element={<Inventory />} />
+        <Route path="/machines" element={<Machines />} />
+        <Route path="/materials" element={<Materials />} />
+        <Route path="/jobs" element={<Jobs />} />
         <Route path="/expenses" element={<Expenses />} />
         <Route path="/reconciliation" element={<Reconciliation />} />
         <Route path="/settings" element={<Settings />} />

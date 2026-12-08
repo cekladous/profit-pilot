@@ -57,7 +57,7 @@ create table settings (
   payment_processing_fee_fixed   numeric(6,2) not null default 0.25,
   paypal_fee_percent             numeric(6,3) not null default 3.49,
   paypal_fee_fixed               numeric(6,2) not null default 0.49,
-  square_fee_percent             numeric(6,3) not null default 2.9,
+  square_fee_percent             numeric(6,3) not null default 3.3,
   square_fee_fixed               numeric(6,2) not null default 0.30,
   venmo_business_fee_percent     numeric(6,3) not null default 1.9,
   venmo_business_fee_fixed       numeric(6,2) not null default 0.10,

@@ -100,7 +100,7 @@ export default function Reconciliation() {
         Match it against what actually hit your bank to know what's really settled.
       </p>
 
-      <div className="grid grid-cols-4 gap-3 mb-6">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
         {SOURCES.slice(0, 4).map((s) => (
           <div key={s} className="bg-white border border-line rounded-lg p-3">
             <p className="font-mono text-[10px] uppercase text-stone-500">{s.replace('_', ' ')}</p>
